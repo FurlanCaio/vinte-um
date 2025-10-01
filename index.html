@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+       <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js" defer></script>
+    <style>
+
+#app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.players {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.player {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #333;
+  border-radius: 10px;
+  margin: 0 10px;
+}
+
+.player img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  margin-top: 10px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+input[type="submit"] {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 2px solid #333;
+  background-color: #f0f0f0;
+  transition: background-color 0.2s;
+}
+
+input[type="submit"]:hover {
+  background-color: #ddd;
+}
+
+p[v-if] {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #d9534f;
+}
+</style>
+
+</head>
+<body>
+    <div id="app">
+
+        <div class="players">
+            <div class="player">
+                <h1>Jogador 1</h1>
+                <h2>{{score_po}}</h2>
+                <p v-if="showDicePlayer1"><img :src="imagemSorteada" alt="" v-if="imagemSorteada"></p>
+            </div>
+            <div class="player">
+                <h1>Jogador 2</h1>
+                <h2>{{score_pt}}</h2>
+                <p v-if="showDicePlayer2"><img :src="imagemSorteada" alt="" v-if="imagemSorteada"></p>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <input type="submit" id="" @click="submitClick" value="Girar o Dado" v-if="showRollDice">
+            <input type="submit" @click="nextPlayer" value="Proximo Player" v-if="nextPlayerVisivel">
+            <input type="submit" @click="parar" value="Parar" v-if="showStop">
+            <input type="submit" @click="reset" v-if="mensagem" value="Resetar">
+        </div>
+        
+        <p v-if="mensagem">{{ mensagem }}</p>
+    </div>
+
+</body>
+</html>
